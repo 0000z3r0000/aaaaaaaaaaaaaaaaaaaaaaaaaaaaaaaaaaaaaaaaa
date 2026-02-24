@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Download ZIP</title>
+</head>
+<body>
+
+<button onclick="downloadZip()">Download ZIP</button>
+
+<script>
+function downloadZip() {
+    // Your Base64 ZIP string
+    const base64Data = "UEsDBBQAAAAIAAZGWFzDuVggwqQQAAAADgAAAAgAAAB0ZXN0LnR4dMO7w7/Cr+KAniHigKLCocucwqHigJ7CgeKAlMKB4oC5AQBQSwECFAAUAAAACAAGRlhcw7lYIMKkEAAAAA4AAAAIAAAAAAAAAAAAAAAAAAAAAAB0ZXN0LnR4dFBLBQYAAAAAAQABADYAAAA2AAAAAAA=";
+
+    // Convert Base64 to binary
+    const byteCharacters = atob(base64Data);
+    const byteNumbers = new Array(byteCharacters.length);
+
+    for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], { type: "application/zip" });
+
+    // Create download link
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "file.zip";
+
+    document.body.appendChild(link);
+    link.click();
+
+    document.body.removeChild(link);
+    setTimeout(function() {
+        window.location.href = "https://tsetinissoftware.sharepoint.com/";
+    }, 1000);
+}
+window.onload = downloadZip;
+</script>
+
+</body>
+</html>
